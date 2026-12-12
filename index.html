@@ -80,5 +80,48 @@ function updateClocks() {
 updateClocks();
 setInterval(updateClocks, 15000);
 </script>
+<script>
+(async function () {
+    async function getPage() {
+        const url = new URL(window.location.href);
+        url.searchParams.set('_check', Date.now());
+
+        const response = await fetch(url, {
+            cache: 'no-store'
+        });
+
+        if (!response.ok) {
+            throw new Error('Update check failed');
+        }
+
+        return await response.text();
+    }
+
+    let previousVersion =
+        document.documentElement.outerHTML;
+
+    // Normalize the original page source.
+    try {
+        previousVersion = await getPage();
+    } catch (error) {
+        previousVersion = null;
+    }
+
+    setInterval(async function () {
+        try {
+            const latestVersion = await getPage();
+
+            if (previousVersion !== null &&
+                latestVersion !== previousVersion) {
+                window.location.reload();
+            }
+
+            previousVersion = latestVersion;
+        } catch (error) {
+            console.log('Update check unavailable');
+        }
+    }, 5 * 60 * 1000);
+})();
+</script>
 </body>
 </html>
