@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080b10">
+<title>Four Cities Live</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#080b10; color:#f4f6f8;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #grid { width:100vw; height:100vh; height:100dvh; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:3px; padding:3px; }
+  .tile { min-width:0; min-height:0; position:relative; overflow:hidden; background:#111820; border-radius:5px; }
+  .video { position:absolute; inset:0; width:100%; height:100%; border:0; background:#000; }
+  .hud { position:absolute; z-index:5; top:5px; left:5px; right:5px; display:flex; justify-content:space-between; align-items:flex-start;
+    pointer-events:none; gap:4px; text-shadow:0 1px 4px #000, 0 1px 2px #000; }
+  .city, .datetime { background:#071019c9; padding:4px 6px; border-radius:3px; }
+  .city { font-size:clamp(10px,2.5vw,16px); font-weight:700; letter-spacing:.06em; white-space:nowrap; }
+  .datetime { display:flex; flex-direction:column; align-items:flex-end; gap:1px; font-variant-numeric:tabular-nums; }
+  .clock { font-size:clamp(11px,2.6vw,16px); font-weight:700; white-space:nowrap; }
+  .date { font-size:clamp(9px,2vw,12px); white-space:nowrap; color:#e0e7ed; }
+  .hint { position:absolute; bottom:5px; left:5px; z-index:5; font-size:9px; color:#d7e0e8; background:#071019a8; padding:2px 5px; border-radius:3px; pointer-events:none; }
+.tile:nth-child(n+3) .hud {
+    top: auto;
+    bottom: 5px;
+    align-items: flex-end;
+}
+.hint {
+    display: none;
+}
+</style>
+</head>
+<body>
+<div id="grid">
+  <section class="tile">
+    <iframe class="video" src="https://www.youtube-nocookie.com/embed/NfoinG_6H2U?autoplay=1&amp;mute=1&amp;controls=0&amp;rel=0&amp;playsinline=1" title="Hong Kong Victoria Harbour"
+      allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <div class="hud"><span class="city">HONG KONG</span><span class="datetime"><span class="clock" data-zone="Asia/Hong_Kong">--:--</span><span class="date" data-zone="Asia/Hong_Kong">---</span></span></div>
+    <span class="hint">Victoria Harbour · Marcus Wong</span>
+  </section>
+  <section class="tile">
+    <iframe class="video" src="https://www.youtube-nocookie.com/embed/zMCea32gpmg?autoplay=1&mute=1&controls=0&rel=0&playsinline=1"
+      title="London Abbey Road" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <div class="hud"><span class="city">LONDON</span><span class="datetime"><span class="clock" data-zone="Europe/London">--:--</span><span class="date" data-zone="Europe/London">---</span></span></div>
+    <span class="hint">Abbey Road · Live</span>
+  </section>
+  <section class="tile">
+    <iframe class="video" src="https://www.youtube-nocookie.com/embed/kE_N1WY7UAY?autoplay=1&amp;mute=1&amp;controls=0&amp;rel=0&amp;playsinline=1" title="New York City Hudson River"
+      allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <div class="hud"><span class="city">NEW YORK</span><span class="datetime"><span class="clock" data-zone="America/New_York">--:--</span><span class="date" data-zone="America/New_York">---</span></span></div>
+    <span class="hint">Hudson River · 17th Street</span>
+  </section>
+  <section class="tile">
+    <iframe class="video" src="https://www.youtube-nocookie.com/embed/wUQc3RoLAPs?autoplay=1&mute=1&controls=0&rel=0&playsinline=1"
+      title="Houston downtown skyline" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <div class="hud"><span class="city">HOUSTON</span><span class="datetime"><span class="clock" data-zone="America/Chicago">--:--</span><span class="date" data-zone="America/Chicago">---</span></span></div>
+    <span class="hint">Downtown skyline · ABC13</span>
+  </section>
+</div>
+<script>
+function updateClocks() {
+  document.querySelectorAll('.clock').forEach(el => {
+    const zone = el.dataset.zone;
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: zone, hour:'numeric', minute:'2-digit', hour12:true
+      }).format(new Date());
+    } catch(e) { el.textContent = '--:--'; }
+  });
+  document.querySelectorAll('.date').forEach(el => {
+    const zone = el.dataset.zone;
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: zone, weekday:'short', month:'short', day:'numeric'
+      }).format(new Date());
+    } catch(e) { el.textContent = '---'; }
+  });
+}
+updateClocks();
+setInterval(updateClocks, 15000);
+</script>
+</body>
+</html>
