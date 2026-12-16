@@ -113,7 +113,9 @@ setInterval(updateClocks, 15000);
 
             if (previousVersion !== null &&
                 latestVersion !== previousVersion) {
-                window.location.reload();
+                const url = new URL(window.location.href);
+                url.searchParams.set('_v', Date.now());
+                window.location.replace(url.toString());
             }
 
             previousVersion = latestVersion;
